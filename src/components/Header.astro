@@ -1,0 +1,115 @@
+---
+interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+const links = [
+  { href: '/', label: 'Home' },
+  { href: '/landmarks', label: 'Landmarks' },
+  { href: '/festivals', label: 'Festivals' },
+  { href: '/visit', label: 'Visit' },
+];
+---
+
+<header class="sticky top-0 z-50 border-b border-[var(--line)] bg-[color-mix(in_srgb,var(--paper)_90%,transparent)] backdrop-blur-xl">
+  <div class="section-shell flex h-18 items-center justify-between gap-4">
+    <a href="/" class="flex items-center gap-3 text-[var(--ink)] no-underline" aria-label="Iloilo Cultural Guide home">
+      <span class="grid size-10 place-items-center rounded-full border border-[var(--gold)] bg-[var(--surface-raised)] font-serif text-sm font-bold text-[var(--accent)]">IC</span>
+      <span>
+        <strong class="display-font block text-base leading-tight">Iloilo Cultural Guide</strong>
+        <span class="block text-[0.65rem] font-bold uppercase tracking-[0.16em] text-[var(--muted)]">Heritage · Culture · Place</span>
+      </span>
+    </a>
+
+    <nav aria-label="Primary navigation" class="hidden items-center gap-1 md:flex">
+      {links.map((link) => {
+        const active = link.href === '/' ? currentPath === '/' : currentPath.startsWith(link.href);
+        return (
+          <a
+            href={link.href}
+            aria-current={active ? 'page' : undefined}
+            class:list={[
+              'rounded-full px-4 py-2 text-sm font-bold no-underline transition',
+              active
+                ? 'bg-[var(--accent)] text-white'
+                : 'text-[var(--muted)] hover:bg-[var(--surface-raised)] hover:text-[var(--ink)]',
+            ]}
+          >
+            {link.label}
+          </a>
+        );
+      })}
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <button
+        id="theme-toggle"
+        type="button"
+        class="grid size-10 place-items-center rounded-full border border-[var(--line)] bg-[var(--surface-raised)] text-[var(--ink)]"
+        aria-label="Switch to dark mode"
+        title="Toggle color theme"
+      >
+        <svg class="theme-icon-moon size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M20.2 15.3A9 9 0 0 1 8.7 3.8 9 9 0 1 0 20.2 15.3Z" />
+        </svg>
+        <svg class="theme-icon-sun hidden size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <circle cx="12" cy="12" r="3.5" />
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42" />
+        </svg>
+      </button>
+      <button
+        id="menu-toggle"
+        type="button"
+        class="grid size-10 place-items-center rounded-full border border-[var(--line)] bg-[var(--surface-raised)] text-[var(--ink)] md:hidden"
+        aria-label="Open navigation"
+        aria-expanded="false"
+        aria-controls="mobile-navigation"
+      >
+        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <nav id="mobile-navigation" aria-label="Mobile navigation" class="hidden border-t border-[var(--line)] bg-[var(--surface)] px-4 py-3 md:hidden">
+    <div class="section-shell grid gap-1">
+      {links.map((link) => (
+        <a href={link.href} class="rounded-lg px-3 py-3 text-sm font-bold text-[var(--ink)] no-underline hover:bg-[var(--surface-raised)]">
+          {link.label}
+        </a>
+      ))}
+    </div>
+  </nav>
+</header>
+
+<script>
+  const themeToggle = document.querySelector<HTMLButtonElement>('#theme-toggle');
+  const menuToggle = document.querySelector<HTMLButtonElement>('#menu-toggle');
+  const mobileNavigation = document.querySelector<HTMLElement>('#mobile-navigation');
+  const moonIcon = document.querySelector<SVGElement>('.theme-icon-moon');
+  const sunIcon = document.querySelector<SVGElement>('.theme-icon-sun');
+
+  const syncThemeControl = () => {
+    const isDark = document.documentElement.classList.contains('dark');
+    themeToggle?.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+    moonIcon?.classList.toggle('hidden', isDark);
+    sunIcon?.classList.toggle('hidden', !isDark);
+  };
+
+  themeToggle?.addEventListener('click', () => {
+    const isDark = document.documentElement.classList.toggle('dark');
+    localStorage.setItem('iloilo-theme', isDark ? 'dark' : 'light');
+    syncThemeControl();
+  });
+
+  menuToggle?.addEventListener('click', () => {
+    const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
+    menuToggle.setAttribute('aria-expanded', String(!isOpen));
+    menuToggle.setAttribute('aria-label', isOpen ? 'Open navigation' : 'Close navigation');
+    mobileNavigation?.classList.toggle('hidden', isOpen);
+  });
+
+  syncThemeControl();
+</script>

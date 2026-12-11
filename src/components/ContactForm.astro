@@ -1,0 +1,52 @@
+<section class="rounded-[1.75rem] border border-[var(--line)] bg-[var(--surface-raised)] p-6 shadow-[var(--shadow)] md:p-8">
+  <p class="eyebrow">Tourism inquiry</p>
+  <h2 class="display-font mt-3 text-3xl">Ask the visitor desk</h2>
+  <p class="mt-3 leading-7 text-[var(--muted)]">Share a travel question or feedback. This demonstration form confirms your message locally without sending personal data.</p>
+
+  <form id="visitor-form" class="mt-8 grid gap-5" action="#" method="post">
+    <div class="grid gap-5 sm:grid-cols-2">
+      <label class="grid gap-2 text-sm font-bold" for="name">
+        Name
+        <input id="name" name="name" type="text" autocomplete="name" required maxlength="80" class="min-h-12 rounded-xl border border-[var(--line)] bg-[var(--surface)] px-4 text-[var(--ink)]" />
+      </label>
+      <label class="grid gap-2 text-sm font-bold" for="email">
+        Email
+        <input id="email" name="email" type="email" autocomplete="email" required maxlength="120" class="min-h-12 rounded-xl border border-[var(--line)] bg-[var(--surface)] px-4 text-[var(--ink)]" />
+      </label>
+    </div>
+    <label class="grid gap-2 text-sm font-bold" for="interest">
+      I am interested in
+      <select id="interest" name="interest" class="min-h-12 rounded-xl border border-[var(--line)] bg-[var(--surface)] px-4 text-[var(--ink)]">
+        <option>Heritage and landmarks</option>
+        <option>Festivals and events</option>
+        <option>Getting around Iloilo</option>
+        <option>Accessibility and travel support</option>
+        <option>General feedback</option>
+      </select>
+    </label>
+    <label class="grid gap-2 text-sm font-bold" for="message">
+      Message
+      <textarea id="message" name="message" rows="5" required minlength="20" maxlength="800" class="rounded-xl border border-[var(--line)] bg-[var(--surface)] px-4 py-3 text-[var(--ink)]"></textarea>
+      <span class="text-xs font-normal text-[var(--muted)]">Please use 20–800 characters.</span>
+    </label>
+    <button type="submit" class="button-primary justify-self-start">Send inquiry <span aria-hidden="true">→</span></button>
+    <p id="form-status" class="hidden rounded-xl border border-[var(--line)] bg-[var(--paper)] p-4 text-sm font-bold" role="status" aria-live="polite"></p>
+  </form>
+</section>
+
+<script>
+  const visitorForm = document.querySelector<HTMLFormElement>('#visitor-form');
+  const formStatus = document.querySelector<HTMLElement>('#form-status');
+
+  visitorForm?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (!visitorForm.reportValidity()) return;
+
+    const name = new FormData(visitorForm).get('name');
+    if (formStatus) {
+      formStatus.textContent = `Thank you, ${name}. Your inquiry has been recorded for this demo.`;
+      formStatus.classList.remove('hidden');
+    }
+    visitorForm.reset();
+  });
+</script>

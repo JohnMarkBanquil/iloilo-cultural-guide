@@ -1,0 +1,33 @@
+---
+interface Props {
+  landmark: {
+    name: string;
+    category: string;
+    location: string;
+    icon: string;
+    accent: string;
+    description: string;
+    detail: string;
+  };
+}
+
+const { landmark } = Astro.props;
+---
+
+<article class="reveal group overflow-hidden rounded-[1.6rem] border border-[var(--line)] bg-[var(--surface-raised)] shadow-[var(--shadow)]">
+  <div class="relative h-52 overflow-hidden" style={`background: linear-gradient(145deg, ${landmark.accent}, #211914)`}>
+    <div class="absolute inset-0 opacity-25 texture"></div>
+    <div class="absolute -right-12 -top-12 size-44 rounded-full border border-white/30"></div>
+    <div class="absolute -bottom-20 left-10 size-52 rounded-full border border-white/20"></div>
+    <span class="absolute bottom-6 left-6 display-font text-6xl font-bold text-white/90">{landmark.icon}</span>
+    <span class="absolute right-5 top-5 rounded-full border border-white/30 bg-black/15 px-3 py-1 text-xs font-bold uppercase tracking-wider text-white backdrop-blur">{landmark.category}</span>
+  </div>
+  <div class="p-6">
+    <p class="text-xs font-bold uppercase tracking-[0.14em] text-[var(--accent)]">{landmark.location}</p>
+    <h3 class="display-font mt-2 text-2xl">{landmark.name}</h3>
+    <p class="mt-4 leading-7 text-[var(--muted)]">{landmark.description}</p>
+    <div class="mt-5 border-t border-[var(--line)] pt-5">
+      <p class="text-sm leading-6 text-[var(--ink)]"><strong>Visitor note:</strong> {landmark.detail}</p>
+    </div>
+  </div>
+</article>

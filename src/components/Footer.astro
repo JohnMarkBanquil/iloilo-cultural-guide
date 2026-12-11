@@ -1,0 +1,23 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="mt-20 border-t border-[var(--line)] bg-[var(--surface)]">
+  <div class="section-shell grid gap-10 py-12 md:grid-cols-[1fr_auto] md:items-end">
+    <div>
+      <p class="eyebrow">Iloilo City, Iloilo</p>
+      <p class="display-font mt-3 max-w-xl text-2xl leading-snug">Travel with curiosity. Walk with respect. Leave with stories.</p>
+    </div>
+    <nav aria-label="Footer navigation" class="flex flex-wrap gap-x-5 gap-y-2 text-sm font-bold">
+      <a class="text-[var(--muted)] hover:text-[var(--ink)]" href="/landmarks">Landmarks</a>
+      <a class="text-[var(--muted)] hover:text-[var(--ink)]" href="/festivals">Festivals</a>
+      <a class="text-[var(--muted)] hover:text-[var(--ink)]" href="/visit">Visitor guide</a>
+    </nav>
+  </div>
+  <div class="border-t border-[var(--line)]">
+    <div class="section-shell flex flex-col gap-2 py-5 text-xs text-[var(--muted)] sm:flex-row sm:justify-between">
+      <p>Independent cultural and tourism guide for Iloilo City.</p>
+      <p>&copy; {year} Iloilo Cultural Guide.</p>
+    </div>
+  </div>
+</footer>

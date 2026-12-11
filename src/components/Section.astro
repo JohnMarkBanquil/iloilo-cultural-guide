@@ -1,0 +1,20 @@
+---
+interface Props {
+  id?: string;
+  eyebrow: string;
+  title: string;
+  intro?: string;
+  compact?: boolean;
+}
+
+const { id, eyebrow, title, intro, compact = false } = Astro.props;
+---
+
+<section id={id} class:list={['section-shell', compact ? 'py-14 md:py-20' : 'py-20 md:py-28']}>
+  <div class="reveal mb-10 max-w-3xl md:mb-14">
+    <p class="eyebrow">{eyebrow}</p>
+    <h2 class="display-font mt-3 text-4xl leading-tight md:text-5xl">{title}</h2>
+    {intro && <p class="mt-5 text-lg leading-8 text-[var(--muted)]">{intro}</p>}
+  </div>
+  <slot />
+</section>

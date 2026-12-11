@@ -1,0 +1,31 @@
+---
+interface Props {
+  festival: {
+    name: string;
+    season: string;
+    tag: string;
+    icon: string;
+    accent: string;
+    description: string;
+    tip: string;
+  };
+}
+
+const { festival } = Astro.props;
+---
+
+<article class="reveal grid overflow-hidden rounded-[1.6rem] border border-[var(--line)] bg-[var(--surface-raised)] shadow-[var(--shadow)] md:grid-cols-[11rem_1fr]">
+  <div class="relative grid min-h-44 place-items-center overflow-hidden p-6" style={`background: ${festival.accent}`}>
+    <div class="absolute inset-0 texture opacity-20"></div>
+    <span class="relative display-font text-5xl font-bold text-white">{festival.icon}</span>
+  </div>
+  <div class="p-6 md:p-8">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <p class="text-xs font-bold uppercase tracking-[0.14em] text-[var(--accent)]">{festival.season}</p>
+      <span class="rounded-full border border-[var(--line)] px-3 py-1 text-xs font-bold text-[var(--muted)]">{festival.tag}</span>
+    </div>
+    <h3 class="display-font mt-3 text-3xl">{festival.name}</h3>
+    <p class="mt-4 leading-7 text-[var(--muted)]">{festival.description}</p>
+    <p class="mt-5 text-sm leading-6"><strong class="text-[var(--accent)]">Plan ahead:</strong> {festival.tip}</p>
+  </div>
+</article>

@@ -1,0 +1,21 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  intro: string;
+}
+
+const { eyebrow, title, intro } = Astro.props;
+---
+
+<section class="page-header texture overflow-hidden border-b border-[var(--line)] bg-[var(--surface)]">
+  <div class="section-shell relative py-16 md:py-24">
+    <div class="absolute -right-20 -top-24 size-72 rounded-full border border-[var(--gold)] opacity-30"></div>
+    <div class="absolute -right-8 -top-12 size-48 rounded-full border border-[var(--accent)] opacity-20"></div>
+    <div class="relative max-w-3xl">
+      <p class="eyebrow page-header-eyebrow">{eyebrow}</p>
+      <h1 class="display-font page-header-title mt-4 text-5xl leading-[0.98] sm:text-6xl md:text-7xl">{title}</h1>
+      <p class="page-header-intro mt-6 max-w-2xl text-lg leading-8 text-[var(--muted)]">{intro}</p>
+    </div>
+  </div>
+</section>
