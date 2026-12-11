@@ -16,26 +16,26 @@ interface Props {
 const { landmark } = Astro.props;
 ---
 
-<article class="reveal group relative overflow-hidden rounded-[1.35rem] border-[3px] border-[var(--gold)] bg-[var(--surface-raised)] p-2 shadow-[var(--shadow)] transition duration-300 hover:-translate-y-2 hover:rotate-[0.35deg]">
+<article class="reveal group relative flex aspect-[5/7] min-h-[31rem] flex-col overflow-hidden rounded-[1.15rem] border-[4px] border-[var(--gold)] bg-[var(--surface-raised)] p-2 shadow-[var(--shadow)] transition duration-300 hover:-translate-y-2 hover:rotate-[0.35deg]">
   <div class="absolute inset-0 opacity-30 texture"></div>
-  <div class="relative overflow-hidden rounded-[0.9rem] border border-[var(--line)] bg-[var(--heritage-espresso)]">
+  <div class="relative shrink-0 overflow-hidden rounded-[0.75rem] border border-[var(--line)] bg-[var(--heritage-espresso)]">
     <img
       src={landmark.image || '/images/landmarks/placeholder.svg'}
       alt={landmark.imageAlt || `${landmark.name} landmark`}
       loading="lazy"
       decoding="async"
-      class="h-56 w-full object-cover transition duration-700 group-hover:scale-[1.06]"
+      class="h-[15rem] w-full object-cover transition duration-700 group-hover:scale-[1.06]"
     />
     <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/20"></div>
     <span class="absolute bottom-4 left-4 display-font text-5xl font-bold text-white drop-shadow-lg">{landmark.icon}</span>
     <span class="absolute right-3 top-3 rounded-full border border-white/40 bg-black/35 px-2.5 py-1 text-[0.65rem] font-bold uppercase tracking-wider text-white backdrop-blur-md">{landmark.category}</span>
   </div>
-  <div class="relative p-4 md:p-5">
+  <div class="relative flex flex-1 flex-col p-4 md:p-5">
     <p class="text-center text-[0.65rem] font-bold uppercase tracking-[0.16em] text-[var(--accent)]">{landmark.location}</p>
     <h3 class="display-font mt-1 text-center text-3xl">{landmark.name}</h3>
     <div class="mx-auto my-4 h-px w-14 bg-[var(--gold)]"></div>
     <p class="text-sm leading-6 text-[var(--muted)]">{landmark.description}</p>
-    <div class="mt-4 rounded-xl border border-[var(--line)] bg-[var(--paper)] px-3 py-3">
+    <div class="mt-auto rounded-xl border border-[var(--line)] bg-[var(--paper)] px-3 py-3">
       <p class="text-xs leading-5 text-[var(--ink)]"><strong class="text-[var(--accent)]">Visitor note:</strong> {landmark.detail}</p>
     </div>
   </div>
