@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Message sent"
+  description="Your Iloilo Cultural Guide inquiry was sent successfully."
+>
+  <section class="section-shell flex min-h-[65vh] items-center py-20">
+    <div class="reveal mx-auto max-w-xl text-center">
+      <p class="eyebrow">Inquiry received</p>
+      <h1 class="display-font mt-4 text-5xl">Thank you!</h1>
+      <p class="mt-5 text-lg leading-8 text-[var(--muted)]">Your message was sent to the Iloilo Cultural Guide visitor desk.</p>
+      <a href="/" class="button-primary mt-8">Back to home <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+</BaseLayout>

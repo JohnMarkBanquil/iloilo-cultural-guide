@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Message not sent"
+  description="The visitor inquiry could not be sent."
+>
+  <section class="section-shell flex min-h-[65vh] items-center py-20">
+    <div class="reveal mx-auto max-w-xl text-center">
+      <p class="eyebrow">Please try again</p>
+      <h1 class="display-font mt-4 text-5xl">Something went wrong.</h1>
+      <p class="mt-5 text-lg leading-8 text-[var(--muted)]">Your message was not sent. Check the form details and try again.</p>
+      <a href="/visit#contact" class="button-primary mt-8">Return to the visitor form <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+</BaseLayout>
