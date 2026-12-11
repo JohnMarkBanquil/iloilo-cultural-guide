@@ -3,19 +3,29 @@ interface Props {
   eyebrow: string;
   title: string;
   intro: string;
+  image: string;
+  imageAlt?: string;
 }
 
-const { eyebrow, title, intro } = Astro.props;
+const { eyebrow, title, intro, image, imageAlt = 'Iloilo heritage landscape' } = Astro.props;
 ---
 
-<section class="page-header texture overflow-hidden border-b border-[var(--line)] bg-[var(--surface)]">
-  <div class="section-shell relative py-16 md:py-24">
+<section class="page-header relative isolate overflow-hidden border-b border-[var(--line)] bg-[var(--surface)]">
+  <img
+    src={image}
+    alt={imageAlt}
+    fetchpriority="high"
+    class="absolute inset-0 -z-20 h-full w-full object-cover"
+  />
+  <div class="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(23,18,15,.96)_0%,rgba(23,18,15,.82)_55%,rgba(23,18,15,.48)_100%)]"></div>
+  <div class="absolute inset-0 -z-10 texture opacity-20"></div>
+  <div class="section-shell relative py-16 text-[#f7f1e5] md:py-24">
     <div class="absolute -right-20 -top-24 size-72 rounded-full border border-[var(--gold)] opacity-30"></div>
     <div class="absolute -right-8 -top-12 size-48 rounded-full border border-[var(--accent)] opacity-20"></div>
     <div class="relative max-w-3xl">
-      <p class="eyebrow page-header-eyebrow">{eyebrow}</p>
+      <p class="eyebrow page-header-eyebrow text-[#e0ad55]">{eyebrow}</p>
       <h1 class="display-font page-header-title mt-4 text-5xl leading-[0.98] sm:text-6xl md:text-7xl">{title}</h1>
-      <p class="page-header-intro mt-6 max-w-2xl text-lg leading-8 text-[var(--muted)]">{intro}</p>
+      <p class="page-header-intro mt-6 max-w-2xl text-lg leading-8 text-[#dfd1bd]">{intro}</p>
     </div>
   </div>
 </section>
