@@ -1,5 +1,6 @@
 import { Resend } from 'resend';
 import { CONTACT_TO_EMAIL, RESEND_API_KEY } from 'astro:env/server';
+import { validateContactForm } from '../../lib/contact-validation';
 
 export const prerender = false;
 
@@ -14,17 +15,7 @@ export async function POST({ request, redirect }) {
   const email = (formData.get('email') || '').toString().trim();
   const interest = (formData.get('interest') || '').toString().trim();
   const message = (formData.get('message') || '').toString().trim();
-  const emailLooksValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-
-  if (
-    !name ||
-    !emailLooksValid ||
-    !message ||
-    name.length > 100 ||
-    email.length > 120 ||
-    message.length < 20 ||
-    message.length > 2000
-  ) {
+  if (!validateContactForm({ name, email, message })) {
     return redirect('/error', 303);
   }
 
