@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import LandmarkCard from '../components/LandmarkCard.astro';
+import { landmarks } from '../data/landmarks';
+---
+
+<BaseLayout
+  title="Heritage & Landmarks"
+  description="Discover six heritage sites and landmarks in Iloilo City, from Molo Church and Calle Real to the Iloilo River Esplanade."
+>
+  <PageHeader
+    eyebrow="Built stories · Living places"
+    title="Heritage & Landmarks"
+    intro="Six places that reveal Iloilo's faith, commerce, architecture, and connection to the river and sea."
+  />
+
+  <section class="section-shell py-16 md:py-24" aria-labelledby="landmark-catalog">
+    <div class="reveal mb-10 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+      <div>
+        <p class="eyebrow">The catalog</p>
+        <h2 id="landmark-catalog" class="display-font mt-3 text-4xl md:text-5xl">A walk through the city's memory</h2>
+      </div>
+      <p class="max-w-md text-sm leading-6 text-[var(--muted)]">Distances and access vary. Wear comfortable shoes, carry water, and check opening hours before visiting indoor sites.</p>
+    </div>
+    <div class="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+      {landmarks.map((landmark) => <LandmarkCard landmark={landmark} />)}
+    </div>
+  </section>
+
+  <section class="border-y border-[var(--line)] bg-[var(--surface)]">
+    <div class="section-shell reveal grid gap-8 py-16 md:grid-cols-[.7fr_1.3fr] md:items-center md:py-20">
+      <p class="eyebrow">A thoughtful route</p>
+      <div>
+        <h2 class="display-font text-3xl md:text-4xl">Give each place enough time.</h2>
+        <p class="mt-4 max-w-3xl leading-8 text-[var(--muted)]">A rewarding heritage day can begin at Calle Real, continue through a church district, and end along the river at sunset. Build in pauses for local food, conversations, and observation.</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

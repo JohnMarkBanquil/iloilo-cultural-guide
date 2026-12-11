@@ -1,16 +1,108 @@
 ---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/Section.astro';
+import LandmarkCard from '../components/LandmarkCard.astro';
+import { landmarks } from '../data/landmarks';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout
+  title="Iloilo Cultural Guide"
+  description="Explore Iloilo City's heritage landmarks, annual festivals, cultural stories, and practical visitor information."
+>
+  <section class="home-hero texture relative overflow-hidden border-b border-[var(--line)]">
+    <div class="section-shell grid min-h-[calc(100vh-4.5rem)] items-center gap-12 py-16 lg:grid-cols-[1.15fr_.85fr]">
+      <div class="relative z-10 max-w-4xl">
+        <p class="eyebrow home-hero-eyebrow">Iloilo City · Western Visayas</p>
+        <h1 class="display-font home-hero-title mt-5 text-6xl leading-[0.9] sm:text-7xl lg:text-[6.5rem]">
+          Where heritage<br /><span class="text-[var(--accent)]">moves with the tide.</span>
+        </h1>
+        <p class="home-hero-copy mt-7 max-w-2xl text-lg leading-8 text-[var(--muted)] md:text-xl">
+          A cultural guide to Iloilo's old streets, riverfront, living faith, and festivals that turn the city into a shared celebration.
+        </p>
+        <div class="home-hero-actions mt-9 flex flex-wrap gap-3">
+          <a class="button-primary" href="/landmarks">Explore landmarks <span aria-hidden="true">→</span></a>
+          <a class="button-secondary" href="/festivals">See festival calendar</a>
+        </div>
+      </div>
+
+      <div class="relative mx-auto aspect-square w-full max-w-[29rem]" aria-hidden="true">
+        <div class="hero-orbit absolute inset-0 rounded-full border border-[var(--gold)]">
+          <span class="absolute left-1/2 top-[-0.45rem] size-3 -translate-x-1/2 rounded-full bg-[var(--gold)]"></span>
+        </div>
+        <div class="absolute inset-[10%] rounded-full border border-[var(--accent)] opacity-60"></div>
+        <div class="absolute inset-[20%] grid place-items-center rounded-full bg-[var(--surface-raised)] shadow-[var(--shadow)]">
+          <div class="text-center">
+            <p class="eyebrow">City of Love</p>
+            <p class="display-font mt-3 text-7xl font-bold text-[var(--accent)]">Iloilo</p>
+            <p class="mt-2 text-xs font-bold uppercase tracking-[0.22em] text-[var(--muted)]">11° N · 122° E</p>
+          </div>
+        </div>
+        <span class="absolute left-[2%] top-[28%] rounded-full bg-[var(--accent)] px-4 py-2 text-xs font-bold text-white">Heritage</span>
+        <span class="absolute bottom-[18%] right-[0%] rounded-full border border-[var(--line)] bg-[var(--surface)] px-4 py-2 text-xs font-bold">Riverfront</span>
+      </div>
+    </div>
+  </section>
+
+  <Section
+    eyebrow="The destination"
+    title="An old city with a living pulse"
+    intro="Iloilo is shaped by its river, its churches, its sea lanes, and the people who keep tradition present in everyday life."
+  >
+    <div class="grid gap-8 lg:grid-cols-[1.2fr_.8fr]">
+      <div class="reveal rounded-[1.75rem] bg-[var(--surface-raised)] p-7 shadow-[var(--shadow)] md:p-10">
+        <p class="display-font text-3xl leading-snug md:text-4xl">A place to understand slowly, not simply pass through.</p>
+        <div class="mt-7 grid gap-6 text-[var(--muted)] md:grid-cols-2">
+          <p class="leading-7">Walk Calle Real's layered façades, pause at Jaro and Molo's historic churches, and notice how heritage appears in plazas, homes, and public spaces.</p>
+          <p class="leading-7">Then follow the Iloilo River to the sea. The city's story is equally about trade, faith, craftsmanship, festivals, and its enduring relationship with the water.</p>
+        </div>
+      </div>
+      <aside class="reveal rounded-[1.75rem] border border-[var(--line)] bg-[var(--accent)] p-7 text-white md:p-10">
+        <p class="text-xs font-bold uppercase tracking-[0.18em] text-white/70">Good to know</p>
+        <dl class="mt-6 grid gap-5">
+          <div class="border-b border-white/20 pb-5"><dt class="text-sm text-white/70">Region</dt><dd class="mt-1 text-xl font-bold">Western Visayas</dd></div>
+          <div class="border-b border-white/20 pb-5"><dt class="text-sm text-white/70">Known for</dt><dd class="mt-1 text-xl font-bold">Heritage · festivals · cuisine</dd></div>
+          <div><dt class="text-sm text-white/70">Ideal pace</dt><dd class="mt-1 text-xl font-bold">3–4 unhurried days</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </Section>
+
+  <div class="border-y border-[var(--line)] bg-[var(--surface)]">
+    <Section
+      eyebrow="Featured highlights"
+      title="Three places to begin"
+      intro="Start with the landmarks that best reveal Iloilo's architectural, spiritual, and urban character."
+    >
+      <div class="grid gap-6 lg:grid-cols-3">
+        {landmarks.slice(0, 3).map((landmark) => <LandmarkCard landmark={landmark} />)}
+      </div>
+      <div class="reveal mt-10 text-center">
+        <a class="button-secondary" href="/landmarks">View all 6 landmarks <span aria-hidden="true">→</span></a>
+      </div>
+    </Section>
+  </div>
+
+  <Section
+    eyebrow="Plan your journey"
+    title="One city, many ways to explore"
+    intro="Choose the route that matches your curiosity, then use the visitor guide to prepare for a comfortable trip."
+  >
+    <div class="grid gap-5 md:grid-cols-3">
+      <a href="/landmarks" class="reveal group rounded-[1.5rem] border border-[var(--line)] bg-[var(--surface-raised)] p-7 no-underline transition hover:-translate-y-1">
+        <span class="text-4xl text-[var(--gold)]" aria-hidden="true">01</span>
+        <h3 class="display-font mt-8 text-2xl text-[var(--ink)]">Walk the heritage</h3>
+        <p class="mt-3 leading-7 text-[var(--muted)]">Trace old churches, civic spaces, and historic streets.</p>
+      </a>
+      <a href="/festivals" class="reveal group rounded-[1.5rem] border border-[var(--line)] bg-[var(--surface-raised)] p-7 no-underline transition hover:-translate-y-1">
+        <span class="text-4xl text-[var(--gold)]" aria-hidden="true">02</span>
+        <h3 class="display-font mt-8 text-2xl text-[var(--ink)]">Time the celebration</h3>
+        <p class="mt-3 leading-7 text-[var(--muted)]">Discover annual events rooted in faith, art, and the sea.</p>
+      </a>
+      <a href="/visit" class="reveal group rounded-[1.5rem] border border-[var(--line)] bg-[var(--surface-raised)] p-7 no-underline transition hover:-translate-y-1">
+        <span class="text-4xl text-[var(--gold)]" aria-hidden="true">03</span>
+        <h3 class="display-font mt-8 text-2xl text-[var(--ink)]">Prepare with ease</h3>
+        <p class="mt-3 leading-7 text-[var(--muted)]">Find practical arrival, weather, and visitor desk details.</p>
+      </a>
+    </div>
+  </Section>
+</BaseLayout>
