@@ -19,8 +19,8 @@ const { landmark } = Astro.props;
 <article class="reveal group overflow-hidden rounded-[1.75rem] border border-[var(--line)] bg-[var(--surface-raised)] shadow-[var(--shadow)] transition duration-300 hover:-translate-y-1">
   <div class="relative h-60 overflow-hidden bg-[var(--heritage-espresso)]">
     <img
-      src={landmark.image}
-      alt={landmark.imageAlt}
+      src={landmark.image || '/images/landmarks/placeholder.svg'}
+      alt={landmark.imageAlt || `${landmark.name} landmark`}
       loading="lazy"
       decoding="async"
       class="h-full w-full object-cover transition duration-700 group-hover:scale-[1.04]"

@@ -31,6 +31,22 @@ npm run preview
 - GSAP page reveals, scroll-triggered animations, scrub progress, and reduced-motion support
 - Responsive navigation and semantic HTML
 
+## Change a landmark image
+
+1. Add your image file to `public/images/landmarks/`.
+2. Open `src/data/landmarks.js`.
+3. Update the matching landmark's `image` value to `/images/landmarks/your-file-name.jpg`.
+4. Update `imageAlt` with a short description of the photo.
+
+Example:
+
+```js
+image: "/images/landmarks/my-iloilo-photo.jpg",
+imageAlt: "A view of the Iloilo landmark",
+```
+
+If an image path is left empty, the card automatically uses `public/images/landmarks/placeholder.svg`.
+
 ## Deploy
 
 The project is configured for static deployment on Vercel. Import the GitHub repository in Vercel and use the detected Astro build settings.
